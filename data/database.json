@@ -1,0 +1,40 @@
+{
+  "settings": {
+    "storeName": "UcapanKu",
+    "tagline": "Kartu ucapan digital custom",
+    "whatsappNumber": "6287861135196",
+    "hook": {
+      "title": "Bikin momen spesial makin berkesan",
+      "copy": "Pilih kartu digital personal untuk setiap ucapan.",
+      "image": "assets/images/hook.svg"
+    },
+    "orderMessageTemplate": "Halo admin {storeName}, saya mau pesan template kartu ucapan:\n\n• Template: {title}\n• Kategori: {category}\n• Harga: {price}\n• Link Demo: {demoUrl}\n\nMohon info proses custom-nya ya!"
+  },
+  "categories": [
+    { "id": "cat-ultah", "name": "Ulang Tahun" },
+    { "id": "cat-anniv", "name": "Anniversary" },
+    { "id": "cat-wisuda", "name": "Wisuda" },
+    { "id": "cat-lebaran", "name": "Hari Raya" }
+  ],
+  "templates": [
+    {
+      "id": "tpl-001",
+      "title": "Selamat Ulang Tahun Card",
+      "subtitle": "Interactive music & countdown",
+      "categoryId": "cat-ultah",
+      "price": 35000,
+      "originalPrice": 50000,
+      "rating": "4.9",
+      "description": "Kartu ucapan ulang tahun digital dengan musik latar, tombol buka kado, countdown, dan galeri foto.",
+      "thumbnail": "assets/images/placeholder-template.svg",
+      "demoUrl": "https://ulangtahun-spesial.com/untuk-kamu",
+      "isActive": true,
+      "badge": "Best Seller",
+      "packages": [
+        { "id": "basic", "label": "Basic", "priceOffset": 0 },
+        { "id": "plus", "label": "Custom Musik", "priceOffset": 10000 },
+        { "id": "vip", "label": "VIP + Domain", "priceOffset": 25000 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Katalog Kartu Ucapan Custom</title>
+  <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./src/shared/css/reset.css" />
+  <link rel="stylesheet" href="./src/shared/css/variables.css" />
+  <link rel="stylesheet" href="./src/shared/css/global.css" />
+  <link rel="stylesheet" href="./src/features/catalog/catalog.mobile.css" />
+  <link rel="stylesheet" href="./src/features/catalog/catalog.desktop.css" />
+</head>
+<body>
+  <div class="mobile-shell">
+    <header class="mobile-header">
+      <div class="mobile-header__brand">
+        <img src="./assets/icons/logo.svg?v=3" alt="" />
+        <div>
+          <strong id="store-name">UcapanKu</strong>
+          <p id="store-tagline">Kartu ucapan digital custom</p>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="catalog-controls" aria-label="Katalog kartu ucapan">
+        <div id="hook-section"></div>
+        <form class="search-row" role="search">
+          <label class="search-box">
+            <img src="./assets/icons/ic-search.svg?v=3" alt="" />
+            <span class="sr-only">Cari template</span>
+            <input id="search-input" type="search" placeholder="Cari kartu ucapan..." />
+          </label>
+          <button type="submit" class="search-submit">Cari</button>
+        </form>
+        <div id="category-chips" class="category-chips" aria-label="Filter kategori"></div>
+        <section id="catalog-grid" class="catalog-grid" aria-live="polite"></section>
+      </section>
+    </main>
+
+    <nav id="bottom-nav" class="bottom-nav" aria-label="Navigasi Utama"></nav>
+  </div>
+
+  <div id="detail-modal" class="modal" hidden></div>
+  <div id="contact-modal" class="modal" hidden></div>
+
+  <script type="module">
+    import { loadDatabase } from './src/shared/js/storage.js';
+    import { initCatalogUI } from './src/features/catalog/catalog.ui.js';
+
+    const grid = document.getElementById('catalog-grid');
+    try {
+      const db = await loadDatabase({ useDraft: false });
+      document.getElementById('store-name').textContent = db.settings?.storeName || 'UcapanKu';
+      document.getElementById('store-tagline').textContent =
+        db.settings?.tagline || 'Kartu ucapan digital custom';
+      initCatalogUI(db);
+    } catch (err) {
+      grid.textContent = '';
+      const errorState = document.createElement('div');
+      errorState.className = 'empty-state';
+      const message = document.createElement('p');
+      message.textContent = err instanceof Error ? err.message : 'Terjadi kesalahan saat memuat katalog.';
+      errorState.append(message);
+      grid.append(errorState);
+    }
+  </script>
+</body>
+</html>

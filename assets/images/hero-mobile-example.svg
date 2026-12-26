@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="720" height="1280">
+  <defs>
+    <linearGradient id="bgHero" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2b1e18" />
+      <stop offset="60%" stop-color="#140e0b" />
+      <stop offset="100%" stop-color="#0d0907" />
+    </linearGradient>
+  </defs>
+  <rect width="720" height="1280" fill="url(#bgHero)" />
+  <circle cx="360" cy="480" r="220" fill="#c87d4b" opacity="0.16" />
+  <rect x="180" y="340" width="360" height="240" rx="28" fill="#f7f3ef" opacity="0.95" />
+  <path d="M196 364l164 118 164-118" fill="none" stroke="#c87d4b" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="360" y="760" text-anchor="middle" font-family="system-ui, sans-serif" font-size="54" font-weight="700" fill="#ffffff">Kartu Ucapan</text>
+  <text x="360" y="830" text-anchor="middle" font-family="system-ui, sans-serif" font-size="54" font-weight="700" fill="#e6a87c">Custom Digital</text>
+  <text x="360" y="905" text-anchor="middle" font-family="system-ui, sans-serif" font-size="28" fill="#d6cbc2">Preview interaktif &amp; siap kirim via WA</text>
+</svg>

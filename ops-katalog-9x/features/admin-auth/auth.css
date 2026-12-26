@@ -1,0 +1,50 @@
+.auth-wrap {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 380px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-card);
+  border-top: 4px solid var(--accent);
+}
+
+.auth-card h2 {
+  margin: 0 0 0.35rem;
+}
+
+.auth-card p {
+  margin: 0 0 1rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.auth-card input {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 0.85rem;
+  margin-bottom: 0.85rem;
+  background: var(--bg-page);
+}
+
+.auth-error {
+  color: var(--danger);
+  font-size: 0.82rem;
+  margin: -0.35rem 0 0.75rem;
+}
+
+.auth-card .btn {
+  min-height: 44px;
+}
+
+.auth-card .auth-submit {
+  width: 100%;
+}

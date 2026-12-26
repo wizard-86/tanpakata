@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Ops Katalog — Admin Workspace</title>
+  <link rel="stylesheet" href="../src/shared/css/reset.css" />
+  <link rel="stylesheet" href="../src/shared/css/variables.css" />
+  <link rel="stylesheet" href="../src/shared/css/global.css" />
+  <link rel="stylesheet" href="./admin.desktop.css" />
+  <link rel="stylesheet" href="./features/admin-auth/auth.css" />
+  <link rel="stylesheet" href="./features/admin-template/template.css" />
+</head>
+<body>
+  <div id="auth-gate" hidden></div>
+
+  <div id="admin-workspace" class="admin-shell" hidden>
+    <button type="button" id="sidebar-backdrop" class="sidebar-backdrop" aria-label="Tutup navigasi" hidden></button>
+    <aside id="admin-sidebar" class="admin-sidebar" aria-label="Navigasi workspace">
+      <a class="sidebar-brand" href="./" aria-label="Ops Katalog">
+        <span class="sidebar-brand__mark" aria-hidden="true">O</span>
+        <span class="sidebar-brand__text">
+          <strong>Ops Katalog</strong>
+          <small>Admin workspace</small>
+        </span>
+      </a>
+
+      <nav class="sidebar-nav">
+        <p class="sidebar-group-label">BOARDS</p>
+        <button type="button" class="sidebar-link is-active" data-view-target="templates" aria-current="page" title="Templates">
+          <span class="sidebar-icon" aria-hidden="true">▦</span><span class="sidebar-link__text">Templates</span>
+        </button>
+        <button type="button" class="sidebar-link" data-view-target="categories" title="Categories">
+          <span class="sidebar-icon" aria-hidden="true">◫</span><span class="sidebar-link__text">Categories</span>
+        </button>
+        <button type="button" class="sidebar-link" data-view-target="sync" title="JSON Sync">
+          <span class="sidebar-icon" aria-hidden="true">{ }</span><span class="sidebar-link__text">JSON Sync</span>
+        </button>
+
+        <p class="sidebar-group-label sidebar-group-label--other">OTHER</p>
+        <button type="button" class="sidebar-link" data-view-target="settings" title="WA Settings">
+          <span class="sidebar-icon" aria-hidden="true">✉</span><span class="sidebar-link__text">WA Settings</span>
+        </button>
+        <a class="sidebar-link" href="../index.html" target="_blank" rel="noopener noreferrer" title="Preview Catalog">
+          <span class="sidebar-icon" aria-hidden="true">↗</span><span class="sidebar-link__text">Preview Catalog</span>
+        </a>
+        <button type="button" id="logout-btn" class="sidebar-link sidebar-link--logout" title="Logout">
+          <span class="sidebar-icon" aria-hidden="true">↪</span><span class="sidebar-link__text">Logout</span>
+        </button>
+      </nav>
+
+      <footer class="sidebar-profile">
+        <span class="sidebar-profile__avatar" aria-hidden="true">OP</span>
+        <span class="sidebar-profile__details">
+          <strong>Admin</strong>
+          <small>Catalog manager</small>
+        </span>
+        <span class="sidebar-profile__status" aria-label="Sesi aktif"></span>
+      </footer>
+    </aside>
+
+    <main class="workspace-main">
+      <header class="workspace-topbar">
+        <div class="workspace-heading">
+          <button type="button" id="sidebar-toggle" class="sidebar-toggle" aria-label="Toggle sidebar" aria-expanded="true">
+            <span aria-hidden="true">☰</span>
+          </button>
+          <div>
+            <p class="workspace-eyebrow">WORKSPACE / CATALOG</p>
+            <h1 id="view-title">Templates</h1>
+          </div>
+        </div>
+        <p class="draft-status" role="status" aria-live="polite">
+          <span class="draft-status__dot" aria-hidden="true"></span>
+          <span id="draft-status">Memuat data...</span>
+        </p>
+      </header>
+
+      <div class="workspace-content">
+        <section id="template-section" class="view-panel" data-view-panel="templates" aria-label="Templates"></section>
+        <section id="category-section" class="view-panel" data-view-panel="categories" aria-label="Categories" hidden></section>
+        <section id="settings-section" class="view-panel" data-view-panel="settings" aria-label="WA Settings" hidden></section>
+        <section id="sync-section" class="view-panel" data-view-panel="sync" aria-labelledby="sync-title" hidden>
+          <div class="panel sync-panel">
+            <div class="panel__head">
+              <div>
+                <p class="panel-eyebrow">DATA MANAGEMENT</p>
+                <h2 id="sync-title">JSON Sync</h2>
+                <p class="panel-description">Kelola draft dan pindahkan database katalog ke file JSON.</p>
+              </div>
+            </div>
+            <div class="sync-toolbar" aria-label="Sinkronisasi JSON">
+              <div class="sync-card">
+                <span class="sync-card__icon" aria-hidden="true">{ }</span>
+                <div>
+                  <strong>Database katalog</strong>
+                  <p>Perubahan tersimpan sebagai draft di browser ini sampai diekspor.</p>
+                </div>
+              </div>
+              <div class="sync-toolbar__buttons">
+                <button type="button" id="export-json-btn" class="btn btn--primary">Export database.json</button>
+                <label class="btn btn--secondary file-upload-btn">
+                  Import JSON
+                  <input type="file" id="import-json-input" accept="application/json,.json" hidden />
+                </label>
+                <button type="button" id="reset-draft-btn" class="btn btn--secondary">Reset ke Live JSON</button>
+              </div>
+            </div>
+            <div class="sync-note">
+              <strong>Alur publish</strong>
+              <p>Export draft, lalu timpa <code>data/database.json</code> dan deploy ulang situs katalog.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script type="module">
+    import {
+      clearDraft,
+      exportJsonFile,
+      importJsonFile,
+      loadDatabase,
+      saveDraft,
+    } from '../src/shared/js/storage.js';
+    import {
+      isAdminAuthenticated,
+      logoutAdmin,
+      renderAuthGate,
+    } from './features/admin-auth/auth.service.js';
+    import { renderTemplateSection } from './features/admin-template/template.ui.js';
+    import { renderCategorySection } from './features/admin-category/category.ui.js';
+    import { renderSettingsSection } from './features/admin-settings/settings.ui.js';
+
+    const authEl = document.getElementById('auth-gate');
+    const workspaceEl = document.getElementById('admin-workspace');
+    const statusEl = document.getElementById('draft-status');
+    const sidebarToggle = document.getElementById('sidebar-toggle');
+    const sidebarBackdrop = document.getElementById('sidebar-backdrop');
+    const viewTitle = document.getElementById('view-title');
+
+    let db = null;
+
+    const viewTitles = {
+      templates: 'Templates',
+      categories: 'Categories',
+      sync: 'JSON Sync',
+      settings: 'WA Settings',
+    };
+
+    function persistDraft(label = 'Draft tersimpan di localStorage.') {
+      saveDraft(db);
+      statusEl.textContent = label;
+    }
+
+    function closeMobileSidebar() {
+      workspaceEl.classList.remove('is-sidebar-open');
+      sidebarBackdrop.hidden = true;
+      sidebarToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    function setActiveView(viewName) {
+      if (!viewTitles[viewName]) return;
+
+      document.querySelectorAll('[data-view-panel]').forEach((panel) => {
+        panel.hidden = panel.dataset.viewPanel !== viewName;
+      });
+      document.querySelectorAll('[data-view-target]').forEach((item) => {
+        const active = item.dataset.viewTarget === viewName;
+        item.classList.toggle('is-active', active);
+        if (active) item.setAttribute('aria-current', 'page');
+        else item.removeAttribute('aria-current');
+      });
+
+      viewTitle.textContent = viewTitles[viewName];
+      if (window.matchMedia('(max-width: 760px)').matches) {
+        closeMobileSidebar();
+      }
+    }
+
+    function mountWorkspaceSections() {
+      renderTemplateSection(document.getElementById('template-section'), db, () =>
+        persistDraft('Draft template diperbarui.')
+      );
+      renderCategorySection(document.getElementById('category-section'), db, () =>
+        persistDraft('Draft kategori diperbarui.')
+      );
+      renderSettingsSection(document.getElementById('settings-section'), db, () =>
+        persistDraft('Draft pengaturan WA diperbarui.')
+      );
+    }
+
+    async function bootWorkspace() {
+      authEl.hidden = true;
+      workspaceEl.hidden = false;
+      db = await loadDatabase({ useDraft: true });
+      statusEl.textContent = 'Mode draft aktif.';
+      mountWorkspaceSections();
+      setActiveView('templates');
+      sidebarToggle.setAttribute('aria-expanded', String(!window.matchMedia('(max-width: 760px)').matches));
+    }
+
+    document.querySelectorAll('[data-view-target]').forEach((item) => {
+      item.addEventListener('click', () => setActiveView(item.dataset.viewTarget));
+    });
+
+    sidebarToggle.addEventListener('click', () => {
+      if (window.matchMedia('(max-width: 760px)').matches) {
+        const isOpen = workspaceEl.classList.toggle('is-sidebar-open');
+        sidebarBackdrop.hidden = !isOpen;
+        sidebarToggle.setAttribute('aria-expanded', String(isOpen));
+      } else {
+        workspaceEl.classList.toggle('is-collapsed');
+        sidebarToggle.setAttribute('aria-expanded', String(!workspaceEl.classList.contains('is-collapsed')));
+      }
+    });
+    sidebarBackdrop.addEventListener('click', () => {
+      workspaceEl.classList.remove('is-sidebar-open');
+      sidebarBackdrop.hidden = true;
+      sidebarToggle.setAttribute('aria-expanded', 'false');
+    });
+    window.addEventListener('resize', () => {
+      if (window.matchMedia('(max-width: 760px)').matches) {
+        workspaceEl.classList.remove('is-collapsed');
+        sidebarToggle.setAttribute('aria-expanded', String(workspaceEl.classList.contains('is-sidebar-open')));
+      } else {
+        closeMobileSidebar();
+        sidebarToggle.setAttribute('aria-expanded', String(!workspaceEl.classList.contains('is-collapsed')));
+      }
+    });
+
+    document.getElementById('export-json-btn').addEventListener('click', () => {
+      if (!db) return;
+      exportJsonFile(db, 'database.json');
+      persistDraft('database.json berhasil diekspor.');
+    });
+
+    document.getElementById('import-json-input').addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const imported = await importJsonFile(file);
+        if (!imported || !Array.isArray(imported.templates) || !Array.isArray(imported.categories)) {
+          throw new Error('Format JSON tidak valid.');
+        }
+        db = imported;
+        persistDraft(`Berhasil import ${file.name} ke draft.`);
+        mountWorkspaceSections();
+      } catch (err) {
+        alert(err.message);
+      } finally {
+        e.target.value = '';
+      }
+    });
+
+    document.getElementById('reset-draft-btn').addEventListener('click', async () => {
+      if (!confirm('Hapus draft localStorage dan muat ulang data/database.json live?')) return;
+      clearDraft();
+      db = await loadDatabase({ useDraft: false });
+      statusEl.textContent = 'Draft dihapus; sinkron dengan data/database.json live.';
+      mountWorkspaceSections();
+    });
+
+    document.getElementById('logout-btn').addEventListener('click', () => {
+      logoutAdmin();
+      window.location.reload();
+    });
+
+    if (isAdminAuthenticated()) {
+      bootWorkspace();
+    } else {
+      authEl.hidden = false;
+      renderAuthGate(authEl, bootWorkspace);
+    }
+  </script>
+</body>
+</html>

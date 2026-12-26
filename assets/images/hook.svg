@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="100%" height="100%">
+  <defs>
+    
+    <linearGradient id="frameGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3a3a3c" />
+      <stop offset="50%" stop-color="#6e6e73" />
+      <stop offset="100%" stop-color="#2c2c2e" />
+    </linearGradient>
+
+    
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1a0b2e" />
+      <stop offset="50%" stop-color="#2d144b" />
+      <stop offset="100%" stop-color="#0f071f" />
+    </linearGradient>
+
+    
+    <linearGradient id="textPink" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e0aaff" />
+      <stop offset="100%" stop-color="#ff8fab" />
+    </linearGradient>
+    <linearGradient id="textGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffe599" />
+      <stop offset="100%" stop-color="#f6b26b" />
+    </linearGradient>
+
+    
+    <linearGradient id="btnGold" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#48bfe3" />
+      <stop offset="100%" stop-color="#f6b26b" />
+    </linearGradient>
+    <linearGradient id="btnPink" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4cc9f0" />
+      <stop offset="100%" stop-color="#f72585" />
+    </linearGradient>
+
+    
+    <clipPath id="screenClip">
+      <rect x="215" y="75" width="370" height="790" rx="40" ry="40" />
+    </clipPath>
+
+    
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  
+  <g transform="rotate(-4 400 500) skewX(-5)">
+    
+    <rect x="208" y="62" width="398" height="816" rx="50" ry="50" fill="url(#frameGrad)" />
+    
+    <rect x="603" y="220" width="6" height="80" rx="3" fill="#48484a" />
+    <rect x="603" y="320" width="6" height="50" rx="3" fill="#48484a" />
+
+    
+    <rect x="200" y="60" width="400" height="820" rx="48" ry="48" fill="#111111" stroke="#555" stroke-width="2" />
+
+    
+    <g clip-path="url(#screenClip)">
+      
+      <rect x="215" y="75" width="370" height="790" fill="url(#bgGrad)" />
+
+      
+      <rect x="215" y="75" width="370" height="105" fill="#f8f9fa" />
+      <text x="245" y="108" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#000">10:10</text>
+      
+      <rect x="520" y="96" width="24" height="12" rx="3" fill="none" stroke="#000" stroke-width="1.5" />
+      <rect x="522" y="98" width="16" height="8" rx="1.5" fill="#000" />
+      <circle cx="505" cy="102" r="2" fill="#000" />
+      <path d="M485 106 L485 103 M490 106 L490 100 M495 106 L495 97" stroke="#000" stroke-width="2" stroke-linecap="round" />
+
+      
+      <rect x="235" y="128" width="330" height="36" rx="18" fill="#e9ecef" />
+      <text x="260" y="151" font-family="Arial, sans-serif" font-size="13" fill="#333">🔒 ulangtahun-spesial.com/untuk-kamu</text>
+      <text x="535" y="151" font-family="Arial, sans-serif" font-size="14" fill="#333">↻</text>
+
+      
+      <path d="M215 190 Q310 240 400 190 T585 210" fill="none" stroke="#ffe599" stroke-width="2" />
+      <polygon points="240,202 260,210 248,228" fill="#ff8fab" />
+      <polygon points="275,213 295,215 285,235" fill="#ffe599" />
+      <polygon points="310,213 330,207 325,230" fill="#4cc9f0" />
+      <polygon points="480,203 500,208 488,228" fill="#b5179e" />
+      <polygon points="515,210 535,212 525,232" fill="#ffe599" />
+
+      
+      <circle cx="260" cy="280" r="3" fill="#ffe599" />
+      <circle cx="540" cy="260" r="4" fill="#ff8fab" />
+      <circle cx="510" cy="340" r="3" fill="#4cc9f0" />
+      <rect x="290" y="340" width="8" height="4" transform="rotate(30 290 340)" fill="#f72585" />
+      <rect x="480" y="390" width="8" height="4" transform="rotate(-25 480 390)" fill="#ffe599" />
+      <path d="M250 380 Q240 400 260 410" fill="none" stroke="#ff8fab" stroke-width="3" stroke-linecap="round" />
+      <path d="M550 370 Q560 390 540 400" fill="none" stroke="#4cc9f0" stroke-width="3" stroke-linecap="round" />
+
+      
+      <text x="400" y="275" text-anchor="middle" font-family="Arial, sans-serif" font-size="38" font-weight="bold" fill="url(#textPink)" filter="url(#glow)">SELAMAT</text>
+      <text x="400" y="318" text-anchor="middle" font-family="Arial, sans-serif" font-size="36" font-weight="bold" fill="url(#textGold)" filter="url(#glow)">ULANG TAHUN!</text>
+      <text x="400" y="348" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="20" fill="#ffffff">Happy Birthday! ✨🎉</text>
+
+      
+      <g>
+        
+        <line x1="295" y1="450" x2="320" y2="510" stroke="#ccc" stroke-width="1" />
+        <ellipse cx="295" cy="430" rx="22" ry="27" fill="#d4a373" />
+        <line x1="265" y1="470" x2="305" y2="520" stroke="#ccc" stroke-width="1" />
+        <ellipse cx="265" cy="455" rx="18" ry="22" fill="#b56576" />
+        
+        <line x1="505" y1="450" x2="480" y2="510" stroke="#ccc" stroke-width="1" />
+        <ellipse cx="505" cy="430" rx="22" ry="27" fill="#d4a373" />
+        <line x1="535" y1="470" x2="495" y2="520" stroke="#ccc" stroke-width="1" />
+        <ellipse cx="535" cy="455" rx="18" ry="22" fill="#b56576" />
+      </g>
+
+      
+      <g transform="translate(330, 445)">
+        
+        <ellipse cx="70" cy="88" rx="68" ry="12" fill="#e9ecef" />
+        
+        <rect x="20" y="45" width="100" height="42" rx="6" fill="#f5cac3" />
+        <path d="M20 55 Q35 70 50 55 T80 55 T110 55 L120 55 L120 45 L20 45 Z" fill="#fff" />
+        <rect x="20" y="65" width="100" height="8" fill="#f28482" />
+        
+        <rect x="40" y="20" width="6" height="25" fill="#4cc9f0" />
+        <ellipse cx="43" cy="14" rx="4" ry="7" fill="#ffe599" />
+        <rect x="67" y="15" width="6" height="30" fill="#ff8fab" />
+        <ellipse cx="70" cy="9" rx="4" ry="7" fill="#ffe599" />
+        <rect x="94" y="20" width="6" height="25" fill="#ffe599" />
+        <ellipse cx="97" cy="14" rx="4" ry="7" fill="#f77f00" />
+      </g>
+
+      
+      <g>
+        
+        <rect x="260" y="505" width="38" height="32" rx="3" fill="#f6b26b" />
+        <rect x="275" y="505" width="8" height="32" fill="#ff8fab" />
+        
+        <rect x="502" y="505" width="38" height="32" rx="3" fill="#7209b7" />
+        <rect x="517" y="505" width="8" height="32" fill="#ffe599" />
+      </g>
+
+      
+      <rect x="235" y="565" width="330" height="190" rx="18" fill="rgba(255, 255, 255, 0.1)" stroke="rgba(255, 255, 255, 0.25)" stroke-width="1.5" />
+      <text x="400" y="595" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#fff">Wishing you a day filled with laughter, joy,</text>
+      <text x="400" y="613" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#fff">and endless blessings!</text>
+      <text x="400" y="635" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#ffe599">Semoga semua harapan dan impianmu</text>
+      <text x="400" y="653" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" fill="#ffe599">menjadi kenyataan 🎂✨</text>
+
+      
+      <rect x="255" y="668" width="290" height="38" rx="10" fill="rgba(0, 0, 0, 0.35)" stroke="rgba(255,255,255,0.2)" />
+      <text x="270" y="692" font-family="Arial, sans-serif" font-size="16" fill="#e0aaff">🎵</text>
+      <text x="298" y="683" font-family="Arial, sans-serif" font-size="11" fill="#fff">Play Birthday Song</text>
+      <line x1="298" y1="693" x2="525" y2="693" stroke="rgba(255,255,255,0.3)" stroke-width="3" stroke-linecap="round" />
+      <circle cx="315" cy="693" r="4.5" fill="#fff" />
+
+      
+      <rect x="255" y="715" width="138" height="30" rx="15" fill="url(#btnGold)" />
+      <text x="324" y="734" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#fff">Buka Kado Spesial 🎁</text>
+
+      <rect x="407" y="715" width="138" height="30" rx="15" fill="url(#btnPink)" />
+      <text x="476" y="734" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#fff">Kirim Ucapan ❤️</text>
+
+      
+      <rect x="235" y="772" width="158" height="75" rx="14" fill="rgba(255, 255, 255, 0.08)" stroke="rgba(255,255,255,0.2)" />
+      <text x="250" y="795" font-family="Arial, sans-serif" font-size="12" fill="#fff">Countdown</text>
+      <rect x="250" y="805" width="28" height="30" rx="5" fill="rgba(0,0,0,0.4)" />
+      <text x="264" y="824" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#fff">10</text>
+      <rect x="284" y="805" width="28" height="30" rx="5" fill="rgba(0,0,0,0.4)" />
+      <text x="298" y="824" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#fff">01</text>
+      <rect x="318" y="805" width="28" height="30" rx="5" fill="rgba(0,0,0,0.4)" />
+      <text x="332" y="824" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#fff">06</text>
+      <rect x="352" y="805" width="28" height="30" rx="5" fill="rgba(0,0,0,0.4)" />
+      <text x="366" y="824" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#fff">39</text>
+
+      <rect x="407" y="772" width="158" height="75" rx="14" fill="rgba(255, 255, 255, 0.08)" stroke="rgba(255,255,255,0.2)" />
+      <text x="422" y="795" font-family="Arial, sans-serif" font-size="12" fill="#fff">Photo Cards</text>
+      <rect x="422" y="805" width="40" height="30" rx="5" fill="#4a4e69" />
+      <rect x="467" y="805" width="40" height="30" rx="5" fill="#9a8c98" />
+      <rect x="512" y="805" width="40" height="30" rx="5" fill="#c9ada7" />
+    </g>
+
+    
+    <path d="M320 75 L480 75 L480 86 A16 16 0 0 1 464 102 L336 102 A16 16 0 0 1 320 86 Z" fill="#111111" />
+    
+    <circle cx="348" cy="88" r="5" fill="#1e293b" />
+    <circle cx="348" cy="88" r="2" fill="#3b82f6" />
+  </g>
+</svg>

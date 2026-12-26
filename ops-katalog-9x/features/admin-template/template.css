@@ -1,0 +1,26 @@
+.template-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.template-meta small {
+  color: var(--text-muted);
+}
+
+#template-form {
+  align-items: start;
+}
+
+#template-form .form-field:last-child {
+  align-self: stretch;
+  justify-content: end;
+}
+
+#tpl-thumb-preview {
+  display: block;
+}
+
+.data-table .status-pill {
+  white-space: nowrap;
+}
